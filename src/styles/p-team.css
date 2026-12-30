@@ -1,0 +1,206 @@
+/* team panel: phase 1 decisions (17 Dec) */
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.tri > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.tri > div > span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.tri > div > b {
+  font-size: 1.25rem;
+}
+.ba {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .ba {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.t-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}
+.t-kit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 84px;
+  height: 64px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.t-kit em {
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.t-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 2px;
+}
+button.lnk {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button.lnk.xs {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.card.urgent .xs {
+  color: inherit;
+  opacity: 0.8;
+}
+/* 18 Dec: weather check row */
+.t-rain {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* round 5 (18 Dec) */
+.badge.prop {
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 600;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+}
+fieldset.ro {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+fieldset.ro a.btn {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.tl .tl-ch {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  white-space: nowrap;
+}
+.tl-full .tl-b {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface-2);
+  max-width: 46ch;
+}
+.tl-full .tl-b.them {
+  background: var(--sky-soft, var(--surface-2));
+}
+.tl-ph {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tl-ph .photo {
+  width: 72px;
+  min-height: 0;
+  aspect-ratio: 4/3;
+  border-radius: 10px;
+}
+.tl-ph .photo em {
+  display: none;
+}
+.chip.sm {
+  min-height: 34px;
+  font-size: 0.84rem;
+  padding-inline: 12px;
+}
+.thumbbar {
+  position: sticky;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+}
+.thumbbar .btn {
+  min-height: 52px;
+  min-width: 120px;
+}
+.ep-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+@media (max-width: 640px) {
+  .ep-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ep-row > b {
+    grid-column: 1/-1;
+  }
+}
+select.t-role {
+  min-height: 36px;
+  width: auto;
+  padding: 0 10px;
+  font-size: 0.86rem;
+}
+.t-fixed {
+  justify-content: center;
+}
+textarea.t-area {
+  min-height: 96px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+.t-late {
+  color: var(--bad);
+  font-weight: 700;
+}
+#live-map {
+  margin-bottom: 4px;
+}
+fieldset.netro {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}

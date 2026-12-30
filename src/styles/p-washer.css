@@ -1,0 +1,423 @@
+/* washer app: Phase 1 decisions of 17 Dec */
+.paylines {
+  padding: 10px 14px;
+}
+.holdcard,
+.acct {
+  border-color: var(--line-2);
+}
+.reviewcard {
+  background: var(--warn-soft);
+  border-color: transparent;
+}
+.wchat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 4px 0;
+}
+.wmsg {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--sky-soft);
+  font-size: 0.92rem;
+}
+.wmsg.sys,
+.wmsg.them {
+  align-self: flex-start;
+  background: var(--surface-2);
+}
+.wmsg small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.range {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.rules {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rules li b {
+  display: block;
+}
+.rules li span {
+  display: block;
+}
+ul.plain {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* W-9.5: failed bank payout */
+.payfail {
+  background: var(--bad-soft);
+  border-color: transparent;
+}
+.payfail > .row.top > svg {
+  color: var(--bad);
+  flex: none;
+  margin-top: 3px;
+}
+/* job mode, session and timed wash (18 Dec) */
+.lrows {
+  display: flex;
+  flex-direction: column;
+}
+.lrow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.lrow > svg,
+.lrow > summary > svg:first-child {
+  flex: none;
+  margin-top: 3px;
+  color: var(--muted);
+}
+.lrow b {
+  display: block;
+}
+.lrow .small {
+  display: block;
+}
+.lrow > .btn {
+  flex: none;
+  align-self: center;
+}
+details.fold {
+  display: block;
+}
+details.fold > summary {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  list-style: none;
+}
+details.fold > summary::-webkit-details-marker,
+details.more > summary::-webkit-details-marker {
+  display: none;
+}
+details.fold > .kv {
+  margin: 10px 0 2px 30px;
+}
+details .chev {
+  flex: none;
+  margin-top: 3px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+details[open] > summary .chev {
+  transform: rotate(180deg);
+}
+.offer-pay {
+  align-items: baseline;
+}
+.offer-pay .big {
+  font-size: 2.6rem;
+}
+.btn.offer-cta {
+  padding: 0;
+  overflow: hidden;
+  justify-content: stretch;
+  gap: 0;
+  width: 100%;
+}
+.offer-cta .m {
+  flex: 1;
+  text-align: center;
+  padding: 14px 18px;
+}
+.offer-cta .tm {
+  padding: 14px 18px;
+  background: color-mix(in srgb, var(--inv) 16%, transparent);
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: 76px;
+}
+.jobtop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jobtop .jt-home {
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  flex: none;
+}
+.jobtop .grow {
+  min-width: 0;
+}
+.jobtop .small {
+  display: block;
+}
+.jobbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--inv);
+  position: sticky;
+  top: calc(var(--bar-h, 60px) + 8px + env(safe-area-inset-top, 0px));
+  z-index: 6;
+  text-decoration: none;
+}
+.jobbar b {
+  display: block;
+}
+.jobbar .small {
+  display: block;
+  opacity: 0.8;
+}
+.jobbar .grow {
+  min-width: 0;
+}
+.jobbar .jb-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #0b0c0e;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.wbar {
+  height: 6px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+.wbar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 9px;
+  transition: width 0.6s linear;
+}
+.washnow {
+  padding: 22px;
+}
+.washnow .h1 {
+  font-size: 1.9rem;
+}
+.card.later {
+  opacity: 0.6;
+}
+details.more {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+details.more > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+.allsteps {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.allsteps li.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.allsteps li.now {
+  font-weight: 700;
+}
+/* wash guide in the demo layout */
+.gtag {
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  padding: 7px 13px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  background: var(--surface);
+}
+.bring {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.bring .card {
+  padding: 12px 14px;
+  gap: 2px;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 760px) {
+  .bring {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* accepted screen in the older demo's look (18 Dec): two cards with label/value rows */
+.acc-head .h1 {
+  font-size: clamp(1.7rem, 7vw, 2.1rem);
+}
+.acc-dim {
+  color: var(--muted);
+}
+.acc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px 6px;
+}
+.acc-card .eyebrow {
+  margin-bottom: 2px;
+}
+.arow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.acc-card .eyebrow + .arow {
+  border-top: 0;
+}
+.arow > .muted {
+  flex: none;
+}
+.arow > b {
+  font-weight: 600;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.acc-more {
+  padding: 2px 18px;
+}
+.acc-more > .lrow:first-child {
+  border-top: 0;
+}
+/* round 5 (18 Dec) */
+.badge.prop {
+  background: transparent;
+  color: var(--warn);
+  box-shadow: inset 0 0 0 1px currentColor;
+  font-weight: 600;
+}
+.gcam .viewfinder {
+  min-height: 180px;
+}
+.gcam .viewfinder.live {
+  max-height: 44vh;
+}
+.gcam-art {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gcam-art svg {
+  display: block;
+  width: 100%;
+}
+.gcam-tip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+}
+.fixcard {
+  border-color: var(--line-2);
+}
+details.jobpay {
+  display: block;
+}
+details.jobpay > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  min-width: 0;
+}
+details.jobpay > summary::-webkit-details-marker {
+  display: none;
+}
+details.jobpay > summary .chev {
+  margin-top: 0;
+}
+.jobsplit {
+  display: block;
+  padding: 8px 0 0 48px;
+  color: var(--ink-2);
+}
+button.jobrec {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.idcheck,
+.tipnote {
+  border-color: var(--line-2);
+}
+.tipnote > svg {
+  flex: none;
+  color: var(--muted);
+}
+.netstrip {
+  position: sticky;
+  top: calc(var(--bar-h, 60px) + 8px + env(safe-area-inset-top, 0px));
+  z-index: 5;
+}
+/* W-23.3: job mode: buttons at least 56 px high, a larger timer */
+.jobmode .stickycta .btn {
+  min-height: 56px;
+  font-size: 1.06rem;
+}
+.jobmode #wash-left .num {
+  font-size: 1.5rem;
+}
+.jobmode .ring {
+  width: 84px;
+  height: 84px;
+}
+.jobmode .ring span {
+  font-size: 1.1rem;
+}
+/* W-23.3: high-contrast light theme while a job is in progress */
+html.hc {
+  --muted: #2f343b;
+  --ink-2: #14171c;
+  --line: #8c939d;
+  --line-2: #4a505a;
+  --field-line: #2f343b;
+}
+/* gorsel7: the four sides sit in one line on wide screens (was 3 + 1) */
+@media (min-width: 760px) {
+  .sides4 > .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

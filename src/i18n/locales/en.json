@@ -1,0 +1,5 @@
+{
+  "languages": { "en": "English", "tr": "Türkçe", "es": "Español" },
+
+  "app": { "name": "WashCarts" }
+}

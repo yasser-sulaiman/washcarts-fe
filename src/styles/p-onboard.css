@@ -1,0 +1,277 @@
+/* washer onboarding: phase 1 decisions (17 Dec 2026) */
+/* W-6.7: the FCRA disclosure stands alone in its own box */
+.ob-disclosure {
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--surface);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.ob-disclosure p {
+  margin: 0;
+}
+/* Marketplace Rules summary */
+.ob-rules {
+  margin: 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 12px;
+}
+.ob-rules li > b {
+  display: block;
+  font-size: 0.95rem;
+}
+.ob-rules li > span {
+  display: block;
+  margin-top: 2px;
+}
+/* W-6.16: path that opens later */
+.ob-off {
+  opacity: 0.6;
+  cursor: not-allowed;
+  text-align: left;
+  width: 100%;
+}
+/* demo look (18 Dec 2026) */
+/* KIT: photo grid, three across; filled tiles show the photo, missing ones are empty frames */
+.kt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.kt-tile {
+  position: relative;
+  aspect-ratio: 1/1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+button.kt-tile {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  aspect-ratio: 1/1;
+  border-radius: 14px;
+  border: 1.5px dashed var(--line-2);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted);
+  cursor: pointer;
+}
+button.kt-tile:focus-visible,
+.kt-shot:focus-visible,
+.kt-x:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.kt-shot {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+span.kt-shot {
+  cursor: default;
+}
+.kt-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.kt-ph {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--mint-soft, #dff7ec);
+  display: grid;
+  place-items: center;
+}
+.kt-tile small {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  max-width: calc(100% - 12px);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.kt-x {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: start end;
+  padding: 6px;
+  cursor: pointer;
+}
+.kt-x svg {
+  box-sizing: content-box;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+}
+/* STATUS: "See all steps" opens the tracker */
+.st-more {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.st-more:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.st-more .up {
+  transform: rotate(180deg);
+}
+/* example offer: the buttons are a picture, not controls */
+.st-fake {
+  pointer-events: none;
+  opacity: 0.55;
+}
+/* round 5 (18 Dec 2026) */
+/* T5: barcode on the back of the ID */
+.barart {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  display: block;
+}
+.idslot .barart {
+  width: 86%;
+}
+.idslot-sub {
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+.viewfinder.scanbox {
+  padding: 44px 22px;
+}
+.scanframe {
+  position: absolute;
+  inset: 22px 12px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.scanframe .cn.tl {
+  left: 0;
+  top: 0;
+}
+.scanframe .cn.tr {
+  right: 0;
+  top: 0;
+}
+.scanframe .cn.bl {
+  left: 0;
+  bottom: 0;
+}
+.scanframe .cn.br {
+  right: 0;
+  bottom: 0;
+}
+.scanline {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 2px;
+  background: var(--mint);
+  border-radius: 2px;
+  animation: ob-scan 1.8s ease-in-out infinite;
+}
+@keyframes ob-scan {
+  0%,
+  100% {
+    transform: translateY(-34px);
+  }
+  50% {
+    transform: translateY(34px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanline {
+    animation: none;
+  }
+}
+/* W-26.1: why we need the camera, and the "off" state */
+.cam-gate {
+  border: 1.5px solid var(--line-2);
+}
+/* W-6.15: preview of the one reminder email */
+.ob-mail {
+  border: 1.5px solid var(--line-2);
+}
+.ob-fake {
+  pointer-events: none;
+  opacity: 0.6;
+  align-self: start;
+}
+/* W-6.16 / W-18.6: business path */
+.ob-shop {
+  text-align: left;
+  width: 100%;
+  gap: 10px;
+}
+/* W-25.2 */
+.ob-lnk {
+  align-self: start;
+  min-height: 32px;
+}
+.ob-area {
+  height: auto;
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.4;
+}
+/* W-6.11: review cards */
+.ob-rev .kv {
+  font-size: 0.9rem;
+}
+button.ob-lnk {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.ob-wrap {
+  white-space: normal;
+  height: auto;
+  min-height: 48px;
+  padding-block: 10px;
+  font-size: 0.92rem;
+  text-align: center;
+}

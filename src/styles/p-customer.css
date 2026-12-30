@@ -1,0 +1,199 @@
+/* customer pages: Phase 1 decisions of 17 Dec */
+.creditvalid {
+  display: block;
+  font-weight: 600;
+}
+.washrow-x {
+  display: block;
+}
+.etacard .map {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.photo-expired {
+  background: var(--surface-2);
+}
+.termsgate {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+/* design round of 18 Dec: M-2.8, M-22.2, S-26.9 */
+.inuse {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+}
+.inuse svg {
+  flex: none;
+  margin-top: 2px;
+}
+.keptlist {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.updreq {
+  min-height: 60vh;
+  justify-content: center;
+}
+/* demo look, 18 Dec. DONE-CHAT (D18): a finished wash as a conversation with the assistant */
+.donechat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 620px;
+  min-width: 0;
+}
+.donechat > * {
+  max-width: 86%;
+}
+.donechat > .wide {
+  max-width: 100%;
+  width: 100%;
+}
+.donechat .b {
+  white-space: normal;
+}
+.dc-who {
+  align-self: flex-start;
+}
+.dc-who .b {
+  flex: 1;
+  min-width: 0;
+}
+.dc-sub {
+  display: block;
+  margin-top: 2px;
+}
+.dc-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dc-receipt {
+  align-self: flex-start;
+  width: 86%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+}
+.dc-me {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.dc-stars {
+  align-self: flex-start;
+}
+.dc-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.dc-form {
+  align-items: stretch;
+}
+.dc-form > .btn {
+  align-self: flex-start;
+}
+.dc-next a.chip {
+  text-decoration: none;
+  color: inherit;
+}
+.dc-steps {
+  margin-top: 4px;
+}
+/* SAME-AGAIN: full page, one summary card */
+.sameagain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 14px 16px;
+}
+.sa-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.sameagain .eyebrow + .sa-row {
+  border-top: 0;
+  padding-top: 8px;
+}
+.sa-row:last-child {
+  padding-bottom: 2px;
+}
+.sa-row > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sa-row b {
+  overflow-wrap: anywhere;
+}
+/* round 5, 18 Dec */
+.social {
+  margin-top: 6px;
+}
+.social .center {
+  text-align: center;
+}
+.rcpt-mail {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  text-align: left;
+}
+.noservice {
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+.protosamples {
+  align-items: center;
+}
+.pricetier {
+  margin-top: -6px;
+}
+.phonerow {
+  align-items: center;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.cardexp .badge.p2,
+.sheet .small > .badge.p2 {
+  margin-right: 4px;
+}
+.declcard,
+.noonecard,
+.pickupcard {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.pickup .kv {
+  margin: 0;
+}
+/* S-23.7: photo labels read in both themes: a solid dark pill on photos, body ink on the empty tile */
+.photo em {
+  background: rgba(11, 12, 14, 0.82);
+  color: #fff;
+  font-weight: 600;
+}
+.photo:not(.full) {
+  color: var(--ink-2);
+}
+
+/* M-23.5: at large text the proof line under the hero wraps instead of running off the right edge */
+.proof > .stack {
+  min-width: 0;
+}
+html.lt .proof .nowrap {
+  white-space: normal;
+}

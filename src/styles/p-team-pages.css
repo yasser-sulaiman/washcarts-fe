@@ -1,0 +1,146 @@
+/* team pages, round 5 (18 Dec): Revenue, Numbers, Action log, Team sign-in */
+.tp-t th.r,
+.tp-t td.r {
+  text-align: right;
+}
+.tp-t td {
+  vertical-align: top;
+}
+.tp-t tfoot td {
+  border-bottom: 0;
+  background: var(--bg-2);
+}
+.tp-t tr.tp-adj td {
+  padding-top: 6px;
+  padding-bottom: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  background: var(--bg-2);
+}
+.tp-t tr.tp-adj td .eyebrow {
+  margin-right: 6px;
+}
+.tp-t tr.tp-flag td {
+  background: var(--bad-soft);
+}
+.tp-t tr.tap:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.tp-neg {
+  color: var(--bad);
+}
+.tp-old {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-2);
+}
+.tp-new {
+  font-weight: 600;
+}
+.tp-meter {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.tp-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.tp-fun {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(120px, 2fr) 48px minmax(150px, auto);
+  gap: 12px;
+  align-items: center;
+}
+.tp-fun-l {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tp-fun-bar {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.tp-fun-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.tp-fun-n {
+  text-align: right;
+}
+@media (max-width: 720px) {
+  .tp-fun {
+    grid-template-columns: 1fr 48px;
+  }
+  .tp-fun-bar {
+    grid-column: 1/-1;
+    order: 3;
+  }
+  .tp-fun-d {
+    grid-column: 1/-1;
+    order: 4;
+  }
+}
+.tp-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+.tp-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.tp-pick .input {
+  min-height: 42px;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+}
+.tp-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .tp-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tp-count {
+    grid-column: 1/-1;
+  }
+}
+.tp-signin {
+  margin-top: 24px;
+}
+.tp-signin .btn {
+  align-self: stretch;
+}
+
+/* Export CSV sheet */
+.tp-csv {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+  min-height: 200px;
+  resize: vertical;
+}
+/* gorsel7: the pilot goal line wraps on a phone instead of running out of the card */
+#met-goal-line {
+  white-space: normal;
+  line-height: 1.1;
+}
