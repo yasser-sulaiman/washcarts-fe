@@ -38,6 +38,29 @@ upload) and the root panel (requests + assigning an online washer). Washer
 sign-up is disabled until phase 2 (washers are seeded in the backend DB).
 The remaining prototype screens still read the sample store.
 
+## Render deploy steps
+
+The frontend is a static Vite build (no server runtime), so it deploys as a
+**Static Site**, not a Web Service.
+
+- **Repository:** `yasser-sulaiman/washcarts-fe`, branch `main`, Root Directory
+  empty (the app is at the repo root).
+- **Build Command:** `npm ci && npm run build`
+- **Publish Directory:** `dist`
+- **Environment variables:**
+  - `VITE_API_BASE_URL=https://washcarts-be.onrender.com` — the deployed Go
+    backend. `.env` is gitignored and Vite inlines this value at build time, so
+    it must be set in Render and changed only with a redeploy.
+  - `NODE_VERSION=22.12.0` — Vite 8 needs Node `^20.19.0 || >=22.12.0`; the
+    repo has no `.nvmrc` / `engines`, so pin it here.
+- **Rewrite rule (required):** Redirects/Rewrites → Source `/*`, Destination
+  `/index.html`, Action `Rewrite`. Routes are client-side (TanStack Router), so
+  without it a refresh or deep link on `/signin`, `/book`, `/washes`,
+  `/wash/<id>`, … returns 404. Real files under `/assets` etc. are still
+  served directly.
+
+No health check path is needed; the SPA is served from Render's CDN.
+
 ## Structure
 
 ```

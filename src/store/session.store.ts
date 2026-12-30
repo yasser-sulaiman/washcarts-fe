@@ -20,6 +20,14 @@ export function homeRouteOf(user: UserRes | null | undefined): string {
   return 'washes'
 }
 
+/** Prototype route key of the profile page for the user's surface. */
+export function profileRouteOf(user: UserRes | null | undefined): string {
+  const surface = surfaceOf(user)
+  if (surface === 'washer') return 'w-profile'
+  if (surface === 'team') return 't-requests'
+  return 'account'
+}
+
 interface SessionState {
   accessToken: string | null
   refreshToken: string | null

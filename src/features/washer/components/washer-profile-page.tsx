@@ -10,13 +10,17 @@ import { uploadImage } from '@/features/images/images.api'
 import { extractApiErrorMessage } from '@/lib/axios'
 import { go } from '@/lib/router'
 import { cssVars } from '@/lib/style'
-import { useSessionStore } from '@/store/session.store'
+import { profileRouteOf, useSessionStore } from '@/store/session.store'
 
 /* The washer's own company profile (GET /v1/company/me): kind, online state,
  * level, areas, rating and completed jobs. Profile photo uploads go to
  * Cloudinary with type "profile". */
 export function WasherProfilePage() {
-  return <AuthGate surface="washer">{() => <WasherProfile />}</AuthGate>
+  return (
+    <AuthGate surface="washer" redirectTo={profileRouteOf}>
+      {() => <WasherProfile />}
+    </AuthGate>
+  )
 }
 
 function WasherProfile() {

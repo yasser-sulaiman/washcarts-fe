@@ -10,7 +10,7 @@ import { uploadImage } from '@/features/images/images.api'
 import { extractApiErrorMessage } from '@/lib/axios'
 import { go } from '@/lib/router'
 import { cssVars } from '@/lib/style'
-import { useSessionStore } from '@/store/session.store'
+import { profileRouteOf, useSessionStore } from '@/store/session.store'
 import {
   createAddress,
   createVehicle,
@@ -37,7 +37,11 @@ function toVehicleSize(size?: string): VehicleSize {
  * type "profile"), addresses and cars (GET/POST/PUT/DELETE /v1/address,
  * /v1/vehicle). Cars and places can be added, edited (pen icon) and removed. */
 export function AccountPage() {
-  return <AuthGate>{() => <AccountContent />}</AuthGate>
+  return (
+    <AuthGate surface="customer" redirectTo={profileRouteOf}>
+      {() => <AccountContent />}
+    </AuthGate>
+  )
 }
 
 function AccountContent() {

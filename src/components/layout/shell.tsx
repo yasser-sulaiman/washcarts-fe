@@ -5,7 +5,7 @@ import { BRAND } from '@/config/brand'
 import { isLargeText, isOffline, isServerError } from '@/config/phases'
 import { AppLink, go } from '@/lib/router'
 import { cssVars } from '@/lib/style'
-import { useSessionStore } from '@/store/session.store'
+import { surfaceOf, useSessionStore } from '@/store/session.store'
 import { useStore } from '@/store/use-store'
 import { NAV, roleOf, teamNav, type NavItem } from './nav-config'
 import { PrototypePanel } from './prototype-panel'
@@ -175,7 +175,8 @@ function Frame({ route, children, bare }: { route: string; children: Renderable;
     't-issues': s.issues.filter((i: any) => i.status === 'Open').length,
     'w-offers': s.requests.filter((r: any) => r.status === 'matching').length,
   }
-  const tools = <PrototypePanel />
+  /* the prototype menu is for the ROOT (team) surface only */
+  const tools = surfaceOf(sessionUser) === 'team' ? <PrototypePanel /> : null
   if (bare) {
     const render = children as (tools: ReactNode) => ReactNode
     return (
