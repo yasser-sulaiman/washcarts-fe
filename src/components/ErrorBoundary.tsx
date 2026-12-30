@@ -31,6 +31,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             whiteSpace: 'pre-wrap',
             fontSize: 13,
             background: '#f3f4f6',
+            color: '#111',
             padding: 12,
             borderRadius: 12,
           }}
@@ -59,6 +60,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             borderRadius: 99,
             border: '1px solid #ccc',
             background: '#fff',
+            color: '#111',
             fontSize: 16,
           }}
           onClick={() => {
