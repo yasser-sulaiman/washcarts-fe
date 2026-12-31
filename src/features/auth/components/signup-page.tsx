@@ -14,10 +14,19 @@ import { StripePaymentBox } from '@/features/payment/components/stripe-payment-b
 import { fetchServices } from '@/features/services/services.api'
 import type { ServiceRes } from '@/features/services/services.types'
 import { catalogPriceForSize } from '@/features/services/services.utils'
-import { sendLoginCode, signup, startPhoneSession } from '../auth.api'
+import { sendLoginCode, signup, startCodeSession } from '../auth.api'
 
 type VehicleSize = 'sedan' | 'suv' | 'large_suv_or_truck'
-type AccountAnswerStep = 'name' | 'phone' | 'line1' | 'city' | 'zip' | 'car' | 'size' | 'plate'
+type AccountAnswerStep =
+  | 'name'
+  | 'phone'
+  | 'email'
+  | 'line1'
+  | 'city'
+  | 'zip'
+  | 'car'
+  | 'size'
+  | 'plate'
 type BookingAnswerStep = 'services' | 'addons' | 'condition' | 'day' | 'window' | 'note'
 type AnswerStep = AccountAnswerStep | BookingAnswerStep
 type StepKey =
@@ -39,6 +48,7 @@ type Phase = 'account' | 'booking'
 interface Answers {
   name: string
   phone: string
+  email: string
   line1: string
   city: string
   zip: string
@@ -67,6 +77,7 @@ interface ChatMessage {
 const ACCOUNT_STEPS: StepKey[] = [
   'name',
   'phone',
+  'email',
   'line1',
   'city',
   'zip',
@@ -89,6 +100,7 @@ const BOOKING_STEPS: StepKey[] = [
 const ACCOUNT_ANSWER_STEPS: AccountAnswerStep[] = [
   'name',
   'phone',
+  'email',
   'line1',
   'city',
   'zip',
@@ -107,7 +119,8 @@ const BOOKING_ANSWER_STEPS: BookingAnswerStep[] = [
 
 const QUESTIONS: Record<AccountAnswerStep, string> = {
   name: "What's your full name?",
-  phone: "What's your mobile number? We'll text you a code to confirm it.",
+  phone: "What's your mobile number?",
+  email: "What's your email? We'll email you a code to confirm your account.",
   line1: 'Where is the car parked? Type the street address.',
   city: 'Which city is that in?',
   zip: "What's the ZIP code? (optional)",
@@ -125,6 +138,7 @@ const BOOKING_QUESTIONS = {
 const PLACEHOLDERS: Record<StepKey, string> = {
   name: 'Jane Doe',
   phone: '(650) 555-0123',
+  email: 'jane@example.com',
   line1: '250 University Ave',
   city: 'Palo Alto',
   zip: '94301',
@@ -173,6 +187,7 @@ const WINDOW_OPTIONS: [string, string][] = [
 ]
 
 const PLATE_RE = /^[A-Z0-9]{2,8}$/
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function isAccountAnswerStep(step?: AnswerStep): step is AccountAnswerStep {
   return !!step && (ACCOUNT_ANSWER_STEPS as string[]).includes(step)
@@ -271,10 +286,10 @@ function prefillFor(step: AccountAnswerStep, answers: Partial<Answers>): string 
 }
 
 /* Chat-style account setup + first booking (like the reference assistant).
- * Phase 1 (account): one question at a time — name, phone, address, car,
- * plate — creates the account (POST /v1/auth/signup), sends the login code
- * (POST /v1/auth/login/phone) and confirms it in chat
- * (POST /v1/auth/login/phone/confirm).
+ * Phase 1 (account): one question at a time — name, phone, email, address,
+ * car, plate — creates the account (POST /v1/auth/signup), emails the login
+ * code (POST /v1/auth/login/code) and confirms it in chat
+ * (POST /v1/auth/login/code/confirm).
  * Phase 2 (booking): if the customer wants to continue in the same chat, the
  * vehicle and address from the account are reused and the chat asks for the
  * services, add-ons, car condition, day, time window and access note, then
@@ -412,6 +427,7 @@ export function SignupPage() {
           signupWith: 'phone',
           name: a.name,
           phone: a.phone,
+          email: a.email,
           address: {
             title: 'Home',
             line1: a.line1,
@@ -435,10 +451,10 @@ export function SignupPage() {
       }
 
       try {
-        await sendLoginCode(a.phone)
+        await sendLoginCode({ phone: a.phone })
       } catch (error) {
         botSay(
-          `Your account is ready, but I couldn't send the login code: ${extractApiErrorMessage(error) || 'SMS is not configured'}. You can sign in from the sign-in page to get a new code.`,
+          `Your account is ready, but I couldn't send the login code: ${extractApiErrorMessage(error) || 'the email service is not configured'}. You can sign in from the sign-in page to get a new code.`,
         )
         setDoneAction('signin')
         setStep('done')
@@ -446,7 +462,7 @@ export function SignupPage() {
       }
 
       botSay(
-        `Thanks, ${firstName(a.name)}! Your account is ready.\n\nWe texted a 6-digit code to ${typePhone(a.phone)}. Type it here to finish signing in.`,
+        `Thanks, ${firstName(a.name)}! Your account is ready.\n\nWe emailed a 6-digit code to ${a.email}. Type it here to finish signing in.`,
       )
       setStep('code')
       setInput('')
@@ -481,6 +497,19 @@ export function SignupPage() {
         setAnswers((a) => ({ ...a, phone }))
         push(
           { who: 'me', text: typePhone(phone), step: 'phone', editable: true },
+          { who: 'bot', text: QUESTIONS.email },
+        )
+        setStep('email')
+        return
+      }
+      case 'email': {
+        const email = text.trim().toLowerCase()
+        if (email.length > 256 || !EMAIL_RE.test(email)) {
+          return botSay("That doesn't look like a valid email address. Try again?")
+        }
+        setAnswers((a) => ({ ...a, email }))
+        push(
+          { who: 'me', text: email, step: 'email', editable: true },
           { who: 'bot', text: QUESTIONS.line1 },
         )
         setStep('line1')
@@ -550,11 +579,11 @@ export function SignupPage() {
         return
       }
       case 'code': {
-        if (!/^\d{6}$/.test(text)) return botSay('Type the 6-digit code we texted you.')
+        if (!/^\d{6}$/.test(text)) return botSay('Type the 6-digit code we emailed you.')
         push({ who: 'me', text })
         setBusy(true)
         try {
-          const user = await startPhoneSession(answers.phone as string, text)
+          const user = await startCodeSession({ phone: answers.phone as string }, text)
           if (user.vehicles?.[0]) setVehicleId(user.vehicles[0].id)
           if (user.addresses?.[0]) setAddressId(user.addresses[0].id)
           botSay(
@@ -566,7 +595,7 @@ export function SignupPage() {
         } catch (error) {
           botSay(
             extractApiErrorMessage(error) ||
-              'That code isn’t right. Try again, or tap “Text me a new code”.',
+              'That code isn’t right. Try again, or tap “Email me a new code”.',
           )
         } finally {
           setBusy(false)
@@ -582,8 +611,8 @@ export function SignupPage() {
     if (busy || !answers.phone) return
     setBusy(true)
     try {
-      await sendLoginCode(answers.phone)
-      botSay(`A new code is on its way to ${typePhone(answers.phone)}.`)
+      await sendLoginCode({ phone: answers.phone })
+      botSay(`A new code is on its way to ${answers.email}.`)
     } catch (error) {
       botSay(extractApiErrorMessage(error) || 'Could not send a new code.')
     } finally {
@@ -983,7 +1012,7 @@ export function SignupPage() {
       <div className="tray">
         <div className="tray-chips wrap2">
           <button type="button" className="chip" disabled={busy} onClick={() => void resendCode()}>
-            Text me a new code
+            Email me a new code
           </button>
         </div>
       </div>
@@ -1173,15 +1202,17 @@ export function SignupPage() {
   const inputProps: React.InputHTMLAttributes<HTMLInputElement> =
     step === 'phone'
       ? { type: 'tel', inputMode: 'tel', autoComplete: 'tel' }
-      : step === 'code'
-        ? { inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 6 }
-        : step === 'zip'
-          ? { inputMode: 'numeric', autoComplete: 'postal-code' }
-          : step === 'name'
-            ? { autoComplete: 'name' }
-            : step === 'line1'
-              ? { autoComplete: 'street-address' }
-              : {}
+      : step === 'email'
+        ? { type: 'email', inputMode: 'email', autoComplete: 'email' }
+        : step === 'code'
+          ? { inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 6 }
+          : step === 'zip'
+            ? { inputMode: 'numeric', autoComplete: 'postal-code' }
+            : step === 'name'
+              ? { autoComplete: 'name' }
+              : step === 'line1'
+                ? { autoComplete: 'street-address' }
+                : {}
 
   const showComposer =
     (ACCOUNT_ANSWER_STEPS as string[]).includes(step) || step === 'code' || step === 'note'
@@ -1200,6 +1231,13 @@ export function SignupPage() {
       label: 'Mobile',
       value: typePhone(answers.phone),
       step: 'phone',
+      editable: canEditAccount,
+    })
+  if (answers.email)
+    summaryRows.push({
+      label: 'Email',
+      value: answers.email,
+      step: 'email',
       editable: canEditAccount,
     })
   if (answers.line1)
@@ -1374,7 +1412,7 @@ export function SignupPage() {
                 <>
                   {tray}
                   {showComposer && (
-                    <form className="composer" autoComplete="on" onSubmit={submitForm}>
+                    <form className="composer" noValidate autoComplete="on" onSubmit={submitForm}>
                       <input
                         id="composer"
                         ref={inputRef}

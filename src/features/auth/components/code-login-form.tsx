@@ -2,15 +2,23 @@ import { useState } from 'react'
 import { Btn, Field, Input } from '@/components/ui'
 import { extractApiErrorMessage } from '@/lib/axios'
 import { cssVars } from '@/lib/style'
-import { normalizePhone, sendLoginCode, startPhoneSession } from '../auth.api'
+import {
+  normalizePhone,
+  sendLoginCode,
+  startCodeSession,
+  type LoginIdentifier,
+} from '../auth.api'
 import type { UserRes } from '../auth.types'
 
-/* Phone + 6-digit code login against the backend:
- *   POST /v1/auth/login/phone  { phone }        -> code created + sent by SMS (Twilio)
- *   POST /v1/auth/login/phone/confirm { phone, code } -> token pair + profile
- * The code must match the texted code (10 minutes, 5 attempts); the phone
- * must belong to an existing, active account. */
-export function PhoneLoginForm({
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/* Email-or-phone + 6-digit code login against the backend:
+ *   POST /v1/auth/login/code  { phone } or { email } -> code created + emailed to the account's email
+ *   POST /v1/auth/login/code/confirm { phone | email, code } -> token pair + profile
+ * The code must match the emailed code (10 minutes, 5 attempts); the
+ * identifier must belong to an existing, active account with an email
+ * address. */
+export function CodeLoginForm({
   onLoggedIn,
   submitLabel = 'Open my profile',
 }: {
@@ -18,28 +26,33 @@ export function PhoneLoginForm({
   submitLabel?: string
 }) {
   const [stage, setStage] = useState<0 | 1>(0)
-  const [phone, setPhone] = useState('')
+  const [identifier, setIdentifier] = useState('')
   const [code, setCode] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const digits = normalizePhone(phone)
-  const okPhone = digits.length >= 10
+
+  const value = identifier.trim()
+  const isEmail = value.includes('@')
+  const digits = normalizePhone(value)
+  const okIdentifier = isEmail ? EMAIL_RE.test(value) : digits.length >= 10
+  const payload = (): LoginIdentifier =>
+    isEmail ? { email: value.toLowerCase() } : { phone: digits }
 
   const requestCode = async (e?: React.FormEvent) => {
     e?.preventDefault()
-    if (!okPhone || busy) return
+    if (!okIdentifier || busy) return
     setBusy(true)
     setErr('')
     try {
-      await sendLoginCode(digits)
+      await sendLoginCode(payload())
       setStage(1)
       setCode('')
     } catch (error) {
       const status = (error as { response?: { status?: number } })?.response?.status
       setErr(
         status === 404
-          ? 'No account with this number yet. Create an account first.'
-          : extractApiErrorMessage(error) || 'Could not send a code to this number.',
+          ? 'No account with that email or number yet. Create an account first.'
+          : extractApiErrorMessage(error) || 'Could not send a code to this account.',
       )
     } finally {
       setBusy(false)
@@ -52,7 +65,7 @@ export function PhoneLoginForm({
     setBusy(true)
     setErr('')
     try {
-      const user = await startPhoneSession(digits, code)
+      const user = await startCodeSession(payload(), code)
       onLoggedIn(user)
     } catch (error) {
       setErr(extractApiErrorMessage(error) || 'That code could not be confirmed.')
@@ -64,16 +77,19 @@ export function PhoneLoginForm({
   if (stage === 0) {
     return (
       <form className="stack" style={cssVars({ '--g': '10px' })} onSubmit={requestCode}>
-        <Field label="Mobile number" hint="Use the number on your account (digits only).">
+        <Field
+          label="Email or mobile number"
+          hint="Use the email or phone number on your account. The code is emailed to you."
+        >
           <Input
-            id="si-phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
+            id="si-identifier"
+            type="text"
+            inputMode="email"
+            autoComplete="username"
             autoFocus
-            placeholder="6505550123"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            placeholder="you@example.com or (650) 555-0123"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
           />
         </Field>
         {err && (
@@ -81,8 +97,8 @@ export function PhoneLoginForm({
             {err}
           </span>
         )}
-        <button className="btn block" disabled={!okPhone || busy}>
-          {busy ? 'Sending…' : 'Text me a code'}
+        <button className="btn block" disabled={!okIdentifier || busy}>
+          {busy ? 'Sending…' : 'Email me a code'}
         </button>
       </form>
     )
@@ -91,7 +107,7 @@ export function PhoneLoginForm({
   return (
     <form className="stack" style={cssVars({ '--g': '10px' })} onSubmit={confirm}>
       <p className="muted small">
-        Enter the 6-digit code we texted to {digits}. It expires in 10 minutes.
+        Enter the 6-digit code we emailed to the address on your account. It expires in 10 minutes.
       </p>
       <Field label="Code">
         <Input
@@ -122,7 +138,7 @@ export function PhoneLoginForm({
           setCode('')
         }}
       >
-        Use a different number
+        Use a different email or number
       </Btn>
     </form>
   )

@@ -34,7 +34,7 @@ export function AuthGate({
         <Empty
           icon={Lock}
           title="Sign in to continue"
-          sub="Your account opens with a code we text you."
+          sub="Your account opens with a code we email you."
         >
           <Btn to="signin">Sign in</Btn>
           <Btn kind="line" to="signup">

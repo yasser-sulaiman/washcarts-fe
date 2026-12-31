@@ -4,9 +4,9 @@ import { Btn } from '@/components/ui'
 import { A, go } from '@/lib/router'
 import { homeRouteOf, surfaceOf, useSessionStore } from '@/store/session.store'
 import { signOut } from '../auth.api'
-import { PhoneLoginForm } from './phone-login-form'
+import { CodeLoginForm } from './code-login-form'
 
-/* Phone sign-in wired to the backend. Washer sign-up is disabled in phase 1:
+/* Code sign-in (email or mobile number) wired to the backend. Washer sign-up is disabled in phase 1:
  * there is no washer role switch and no application path from here. */
 export function SignInPage() {
   const user = useSessionStore((st) => st.user)
@@ -26,10 +26,10 @@ export function SignInPage() {
         narrow
         title={
           <>
-            <span className="muted">Welcome back.</span> Sign in with your mobile number.
+            <span className="muted">Welcome back.</span> Sign in with your email or mobile number.
           </>
         }
-        sub="No password. Your profile opens with a code we text you."
+        sub="No password. Your profile opens with a code we email you."
         back="home"
       >
         {accessToken && user ? (
@@ -50,7 +50,7 @@ export function SignInPage() {
             </div>
           </div>
         ) : (
-          <PhoneLoginForm onLoggedIn={onLoggedIn} />
+          <CodeLoginForm onLoggedIn={onLoggedIn} />
         )}
         <p className="small muted">
           New to WashCarts?{' '}

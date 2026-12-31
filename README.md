@@ -25,8 +25,9 @@ route in headless Chrome against `npm run dev` and watching for console errors.
 
 Screen data still on the prototype is sample data kept in the browser
 (localStorage key `wc-app-store`); nothing is sent or charged on those screens.
-The wired sign-in texts a real 6-digit code (Twilio) that must be entered; the
-test card `4242 4242 4242 4242` is only for the prototype screens. The
+The wired sign-in accepts the account's email or mobile number and emails a
+real 6-digit code to the address on the account (SMS is disabled for now);
+sign-up asks for that email along with the mobile number. The test card `4242 4242 4242 4242` is only for the prototype screens. The
 Prototype menu switches between customer, washer, team and design surfaces and
 can reset the sample data.
 
@@ -155,7 +156,8 @@ should be reviewed again.
 ## Not real yet
 
 Background checks, maps, voice recognition and the remaining prototype screens
-are still simulated. Login SMS (Twilio), image uploads (Cloudinary), the
+are still simulated. Login-code email (SMTP; SMS via Twilio is disabled for
+now), image uploads (Cloudinary), the
 service catalog and Stripe card payments (hold at booking, charged after the
 wash) are wired on the backend for the phase 1 screens; the card step uses
 Stripe.js (test card `4242 4242 4242 4242`, any future expiry, any CVC). The
